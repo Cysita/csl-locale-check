@@ -346,7 +346,7 @@
         "。请保留正确的地区差异，不要批量替换其他语种。");
     }
     if (status === "style" || status === "both") {
-      messages.push("按投稿要求选择支持中英分排的正式样式，确认英文布局和默认布局都已启用，核对 et-al 词条。示例只作对照，不用于投稿。");
+      messages.push("先确认学校或期刊是否要求中英分排。若需要，请选用支持分排的样式，核对语言布局和 et-al 词条。按条目语言切换布局依赖 citeproc-js 的 CSL-M 扩展。示例只作对照，不用于投稿。");
     }
     if (status === "review") messages.push("检查条目真实语种、作者与样式规则。静态证据不足，先在样式预览中确认，不据此改字段。");
     if (state.style.disambiguate) messages.push("样式含 disambiguate-add-names。请把同年、作者相近的文献一起导出、一起预览，单看一篇可能漏掉消歧。");
@@ -501,7 +501,7 @@
       node("p", "不含题名、作者姓名、ID、文件名或样式源码。未识别的语言值与自定义缩写会隐藏。筛选和临时核对方向不影响清单。"));
     action("取消", close);
     action("下载 .txt", () => {
-      const lines = ["引文校样 · CSL Locale Check v1.0.0", $("mode").textContent,
+      const lines = ["引文校样 · CSL Locale Check v1.0.1", $("mode").textContent,
         "静态检查，仅限参考文献表作者省略词。按原始导入顺序编号，请在 Zotero 样式预览中复核。",
         "有效布局 " + state.style.layouts.length + " 个，已忽略注释中 " + state.style.ignored + " 个布局。",
         "查条目 → 核实原文语种，在信息栏检查语言。英文常用 en，中文常用 zh。",
