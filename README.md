@@ -1,6 +1,6 @@
 # 引文校样 · CSL Locale Check
 
-**[在线试用](https://cysita.github.io/csl-locale-check/)** · **[下载离线包（ZIP）](https://github.com/Cysita/csl-locale-check/releases/download/v1.0.0/csl-locale-check-v1.0.0-offline.zip)** · [手机界面](docs/mobile.png) · [English](README.en.md)
+**[在线试用](https://cysita.github.io/csl-locale-check/)** · **[下载离线包（ZIP）](https://github.com/Cysita/csl-locale-check/releases/download/v1.0.1/csl-locale-check-v1.0.1-offline.zip)** · [手机界面](docs/mobile.png) · [English](README.en.md)
 
 **同一篇论文里，有的英文文献显示「等」，有的显示「et al.」，该改条目还是换样式？**
 
@@ -18,6 +18,8 @@
 ![桌面版实测截图。第 02 条未匹配英文布局，改为 en 后作者省略词发生变化。](docs/desktop.png)
 
 ## 检查自己的文献
+
+先确认学校或期刊是否要求中英分排。若要求统一使用「等」，英文条目显示「等」就符合要求，无需为此换样式。
 
 1. 在 Zotero 中选中几篇显示不同的文献，右键「导出条目」，选择 **CSL JSON**。建议把同年的相近引文一起导出，无需带上 PDF。
 2. 在 Word 的 Zotero 工具栏打开「文档首选项」，确认当前样式。在 Zotero「设置 → 引用」的样式编辑器中选中同一版本，复制完整 XML，或准备对应的 `.csl` 文件。
@@ -41,7 +43,8 @@
 
 - 统计 `bibliography` 的直接 `layout`，忽略注释和正文引注。沿布局追踪作者宏、姓名规则、`et-al-min`、`et-al-use-first`、`et-al-use-last` 和常见词条覆盖。仅定义 `locale` 词条不会自动增加英文布局。
 - 保留原值参与匹配，再单独试填语言。例子中 `en_US` 能匹配 `en`，但建议写成 `en-US`。`en ` 和 `en-US ` 也可能得到不同结果。具体行为取决于布局和引擎版本。
-- [多语言布局](https://citeproc-js.readthedocs.io/en/latest/csl-m/#cs-layout)属于处理器扩展。默认布局应放最后。共用同一布局的多个语言代码中，首个代码决定术语语言。不同布局还可设置不同的作者人数阈值。
+- 示例通过 `<layout locale="en">` 为英文条目指定单独的布局。这种写法依赖 [citeproc-js 的 CSL-M 扩展](https://citeproc-js.readthedocs.io/en/latest/csl-m/#cs-layout-extension)。[CSL 1.0.2](https://github.com/citation-style-language/schema/blob/v1.0.2/schemas/styles/csl.rnc#L348-L356) 的参考文献表只允许一个布局。[官方样式库](https://github.com/citation-style-language/styles/blob/60f9138097017edfc9fc6f1ab667694ee5d263c3/STYLE_REQUIREMENTS.md#L204-L206)要求通过标准校验，因此不能收录启用这种多布局写法的样式。
+- 使用多语言布局时，默认布局应放最后。共用同一布局的多个语言代码中，首个代码决定术语语言。不同布局还可设置不同的作者人数阈值。
 - 姓名[消歧](https://docs.citationstyles.org/en/stable/specification.html#disambiguation)、条件作者分支、机构作者、缺失或循环宏、复杂语言标签和其他语种可能需要预览。遇到依赖样式，请根据 `independent-parent` 找到父样式，再用原来的依赖样式核对语言覆盖。工具不会下载样式。
 - 接受 UTF-8 的独立 CSL 1.0 系列样式（最多 2 MiB）和 [CSL JSON](https://github.com/citation-style-language/schema/blob/master/schemas/input/csl-data.json) 数组或单条对象（最多 8 MiB、3,000 条）。不做完整的 CSL 合规检查，不检查正文引注、文档域或期刊是否允许混排。
 
@@ -79,6 +82,6 @@ python tests/check.py
 
 [Zotero 样式预览](https://www.zotero.org/support/dev/citation_styles/preview_pane)适合直接看排版，[CSL 编辑器](https://editor.citationstyles.org/visualEditor/)适合修改样式，[Linter for Zotero](https://zotero-chinese.com/user-guide/plugins/linter)可以辅助填写语言。这里把原始字段、有效布局和改动后的试算放在一起。另见[中文社区混排说明](https://zotero-chinese.com/user-guide/faqs/word-addon#中英文混排)。
 
-开发时另用原创条目核对过 [CSL 样式库的国标 2015 顺序编码](https://github.com/citation-style-language/styles/blob/master/china-national-standard-gb-t-7714-2015-numeric.csl)和[中文社区清华大学顺序编码](https://github.com/zotero-chinese/styles/tree/main/src/清华大学（顺序编码）)。两份文件的英文布局当时分别被注释和启用。上游会更新，请以手头的文件为准。
+用 Zotero 7.0.27 所带的 citeproc-js 1.4.61 和同一批原创条目复核了两个固定版本。[官方国标 2015 顺序编码](https://github.com/citation-style-language/styles/blob/f4756f3aa53ec2dbeff347834fa05ba7050df1a3/china-national-standard-gb-t-7714-2015-numeric.csl#L431-L439)的英文布局在注释中，第 02 条从 `eng` 改为 `en` 后仍显示「等」。[中文社区清华大学顺序编码](https://github.com/zotero-chinese/styles/blob/5296c389844ff7486c0ab7d206852333f7a04a31/src/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%89/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%89.csl#L442-L451)启用了英文布局，同一条文献改为显示「et al.」。上游会更新，请以手头的文件为准。
 
 独立项目，与 Zotero 无隶属关系。原创代码和示例采用 [MIT 许可](LICENSE)。本机已有的 [citeproc-js](https://github.com/zotero/citeproc-js) 与 [CSL 语言包](https://github.com/citation-style-language/locales)沿用各自许可。

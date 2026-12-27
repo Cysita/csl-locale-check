@@ -111,6 +111,8 @@ def browser_flow(page, width, errors):
     expect(page.locator("#paper")).to_be_focused()
     expect(page.locator("#finding")).to_contain_text("先核对样式")
     page.locator("#detail").click()
+    expect(page.locator("dialog")).to_contain_text("学校或期刊是否要求中英分排")
+    expect(page.locator("dialog")).to_contain_text("citeproc-js 的 CSL-M 扩展")
     expect(page.locator("dialog")).to_contain_text("文档首选项")
     page.keyboard.press("Escape")
     page.locator("#search").fill("潮间带")
