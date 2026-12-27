@@ -1,0 +1,113 @@
+[
+  {
+    "id": "tidal-1",
+    "type": "article-journal",
+    "title": "潮间带植物的季节节律",
+    "language": "zh-CN",
+    "author": [
+      {
+        "family": "林",
+        "given": "芦"
+      },
+      {
+        "family": "苏",
+        "given": "月"
+      },
+      {
+        "family": "许",
+        "given": "川"
+      },
+      {
+        "family": "陈",
+        "given": "小屿"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tidal-2",
+    "type": "article-journal",
+    "title": "Field Notes on Tidal Pools",
+    "language": "eng",
+    "author": [
+      {
+        "family": "Reed"
+      },
+      {
+        "family": "Lin"
+      },
+      {
+        "family": "Vega"
+      },
+      {
+        "family": "Shore"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tidal-3",
+    "type": "article-journal",
+    "title": "Light across the Estuary",
+    "language": "en",
+    "author": [
+      {
+        "family": "Hart"
+      },
+      {
+        "family": "Yu"
+      },
+      {
+        "family": "Moon"
+      },
+      {
+        "family": "Dune"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tidal-4",
+    "type": "article-journal",
+    "title": "Driftwood after the Rain",
+    "author": [
+      {
+        "family": "Rios"
+      },
+      {
+        "family": "Song"
+      },
+      {
+        "family": "Hale"
+      },
+      {
+        "family": "Wells"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
+  }
+]

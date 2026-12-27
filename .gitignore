@@ -1,0 +1,11 @@
+# Personal preview contains the locally installed engine. Never distribute it.
+*.local.html
+*.local.*
+debug.log
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
