@@ -1,17 +1,19 @@
 # 引文校样 · CSL Locale Check
 
-[English](README.en.md) · [手机界面](docs/mobile.png) · [四篇示例文献](examples/items.json)
+**[在线试用](https://cysita.github.io/csl-locale-check/)** · **[下载离线包（ZIP）](https://github.com/Cysita/csl-locale-check/releases/download/v1.0.0/csl-locale-check-v1.0.0-offline.zip)** · [手机界面](docs/mobile.png) · [English](README.en.md)
 
 **同一篇论文里，有的英文文献显示「等」，有的显示「et al.」，该改条目还是换样式？**
 
-下载并解压整个项目，用浏览器打开 [index.html](index.html)。先看第 02 条，再点左侧「统一中文」。同样把 `eng` 改成 `en`，这次为什么没变？
+打开在线示例，先看第 02 条，再点「统一中文」。同样把 `eng` 改成 `en`，这次为什么没变？
+
+离线使用时，完整解压 ZIP，双击文件夹里的 `index.html`。两种方式都能直接试用，无需安装 Zotero。
 
 | 四位作者，其他字段相同 | 保留 `eng` | 仅改为 `en` |
 | --- | --- | --- |
 | [中英分排](examples/bilingual.csl) | Reed, Lin, Vega, 等 | Reed, Lin, Vega, **et al.** |
 | [统一中文](examples/single.csl) | Reed, Lin, Vega, 等 | Reed, Lin, Vega, **等** |
 
-第二份样式把英文布局写在 XML 注释里。处理器只看到了默认布局。上表是用 Zotero 7.0.27 所附 citeproc-js 1.4.61 排出的作者片段。两份样式和四篇文献均为原创演示材料，仅用于对照。
+第二份样式把英文布局写在 XML 注释里。处理器只看到了默认布局。上表是用 Zotero 7.0.27 所附 citeproc-js 1.4.61 排出的作者片段。两份样式和[四篇文献](examples/items.json)均为原创演示材料。点「查看源码」或「查看条目」，再点「保存示例文件」即可下载。
 
 ![桌面版实测截图。第 02 条未匹配英文布局，改为 en 后作者省略词发生变化。](docs/desktop.png)
 

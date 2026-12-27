@@ -1,10 +1,10 @@
 # CSL Locale Check · 引文校样
 
-[简体中文](README.md) · [Mobile interface](docs/mobile.png) · [Sample CSL JSON](examples/items.json)
+**[Try online](https://cysita.github.io/csl-locale-check/)** · **[Download offline ZIP](https://github.com/Cysita/csl-locale-check/releases/download/v1.0.0/csl-locale-check-v1.0.0-offline.zip)** · [简体中文](README.md) · [Mobile interface](docs/mobile.png) · [Sample CSL JSON](examples/items.json)
 
 **Why does one English reference end in 等 and another in et al.?** Check the item's original language tag against the bibliography layouts that are actually active in the style.
 
-Download and extract the whole project, then open [index.html](index.html) in a browser. The interface is in Simplified Chinese. No installation, build or network connection is required.
+Open the online demo or extract the whole ZIP and open `index.html` in a browser. The interface is in Simplified Chinese. Both versions work without Zotero. Once extracted, the offline version needs no network connection.
 
 ![The selected item misses the English layout with eng. Changing only its language to en changes the author abbreviation to et al.](docs/desktop.png)
 
@@ -17,7 +17,7 @@ Start on row 02. Toggle **中英分排** (separate English layout) and **统一�
 | [Bilingual](examples/bilingual.csl) | Reed, Lin, Vega, 等 | Reed, Lin, Vega, **et al.** |
 | [Single layout](examples/single.csl) | Reed, Lin, Vega, 等 | Reed, Lin, Vega, **等** |
 
-In the second file, the English layout is inside an XML comment. Changing the item alone cannot activate it. The examples are original teaching fixtures, unsuitable for submission.
+In the second file, the English layout is inside an XML comment. Changing the item alone cannot activate it. The examples are original teaching fixtures, unsuitable for submission. To save a sample, choose **查看源码** (view style) or **查看条目** (view items), then **保存示例文件** (save sample).
 
 ## Check your own references
 
